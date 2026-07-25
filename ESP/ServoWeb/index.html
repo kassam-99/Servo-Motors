@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ServoWeb Dashboard</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <div class="title-block">
+      <h1>ServoWeb</h1>
+      <span class="subtitle">PCA9685 dashboard</span>
+    </div>
+    <div class="status-bar">
+      <span id="status-ina" class="status-pill">INA219: —</span>
+      <span id="status-current" class="status-pill">— mA</span>
+      <span id="status-voltage" class="status-pill">— V</span>
+      <span id="status-conn" class="status-pill">connecting…</span>
+    </div>
+  </header>
+
+  <section class="master-controls">
+    <button id="btn-home-all">Home All (90°)</button>
+    <button id="btn-release-all" class="danger">Release All</button>
+    <button id="btn-refresh">Refresh</button>
+    <button id="btn-pose-zero" class="ghost">Pose: Zero</button>
+    <button id="btn-pose-max"  class="ghost">Pose: Max</button>
+  </section>
+
+  <main id="channels"></main>
+
+  <template id="ch-card-template">
+    <div class="channel-card">
+      <div class="ch-header">
+        <span class="ch-num"></span>
+        <label class="conn-toggle">
+          <input type="checkbox" class="conn-checkbox">
+          <span>connected</span>
+        </label>
+      </div>
+      <div class="ch-angle">
+        <span class="angle-value">90</span><span class="angle-unit">°</span>
+      </div>
+      <input type="range" min="0" max="180" value="90" class="ch-slider">
+      <div class="ch-actions">
+        <button class="btn-home small">Home</button>
+        <button class="btn-release small ghost">Release</button>
+      </div>
+    </div>
+  </template>
+
+  <footer>
+    <span>Tip: drag a channel's slider to move it. Click "connected" to mark a wired servo.</span>
+  </footer>
+
+  <script>
+    const NUM_CH = 16;
+    const userIsDragging = new Set();
+    let lastError = null;
+
+    function buildChannels() {
+      const container = document.getElementById('channels');
+      const tpl = document.getElementById('ch-card-template');
+      for (let i = 0; i < NUM_CH; i++) {
+        const node = tpl.content.cloneNode(true);
+        const card = node.querySelector('.channel-card');
+        card.dataset.ch = i;
+        card.querySelector('.ch-num').textContent = `Ch ${i}`;
+        container.appendChild(node);
+      }
+      attachHandlers();
+    }
+
+    function attachHandlers() {
+      document.querySelectorAll('.channel-card').forEach(card => {
+        const ch       = parseInt(card.dataset.ch);
+        const slider   = card.querySelector('.ch-slider');
+        const valueEl  = card.querySelector('.angle-value');
+        const connCb   = card.querySelector('.conn-checkbox');
+        const releaseB = card.querySelector('.btn-release');
+        const homeB    = card.querySelector('.btn-home');
+
+        let dragTimer;
+        slider.addEventListener('input', () => {
+          valueEl.textContent = slider.value;
+          clearTimeout(dragTimer);
+          dragTimer = setTimeout(() => sendMove(ch, slider.value), 40);
+        });
+        slider.addEventListener('pointerdown', () => userIsDragging.add(ch));
+        slider.addEventListener('pointerup',   () => setTimeout(() => userIsDragging.delete(ch), 200));
+        slider.addEventListener('pointercancel', () => userIsDragging.delete(ch));
+
+        connCb.addEventListener('change', () => sendConnect(ch, connCb.checked));
+        releaseB.addEventListener('click', () => sendRelease(ch));
+        homeB.addEventListener('click', () => {
+          slider.value = 90;
+          valueEl.textContent = '90';
+          sendMove(ch, 90);
+        });
+      });
+
+      document.getElementById('btn-home-all').addEventListener('click', sendHomeAll);
+      document.getElementById('btn-release-all').addEventListener('click', sendReleaseAll);
+      document.getElementById('btn-refresh').addEventListener('click', refreshStatus);
+      document.getElementById('btn-pose-zero').addEventListener('click', () => applyPoseAll(0));
+      document.getElementById('btn-pose-max').addEventListener('click',  () => applyPoseAll(180));
+    }
+
+    function setStatus(text, cls) {
+      const pill = document.getElementById('status-conn');
+      pill.textContent = text;
+      pill.className = 'status-pill ' + cls;
+    }
+
+    async function refreshStatus() {
+      try {
+        const r = await fetch('/api/status', { cache: 'no-store' });
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        const data = await r.json();
+        setStatus('online', 'ok');
+
+        if (data.ina_present) {
+          document.getElementById('status-ina').textContent     = 'INA219 ✓';
+          document.getElementById('status-current').textContent = data.current_mA.toFixed(1) + ' mA';
+          document.getElementById('status-voltage').textContent = data.voltage_V.toFixed(2) + ' V';
+        } else {
+          document.getElementById('status-ina').textContent     = 'INA219 —';
+          document.getElementById('status-current').textContent = '— mA';
+          document.getElementById('status-voltage').textContent = '— V';
+        }
+
+        data.channels.forEach(c => {
+          const card = document.querySelector(`.channel-card[data-ch="${c.ch}"]`);
+          if (!card) return;
+          const slider  = card.querySelector('.ch-slider');
+          const valueEl = card.querySelector('.angle-value');
+          const connCb  = card.querySelector('.conn-checkbox');
+
+          if (!userIsDragging.has(c.ch)) {
+            slider.value = c.angle;
+            valueEl.textContent = c.angle;
+          }
+          connCb.checked = c.connected;
+          card.classList.toggle('connected', c.connected);
+        });
+      } catch (e) {
+        setStatus('offline', 'err');
+        if (lastError !== e.message) {
+          console.warn('status fetch failed:', e);
+          lastError = e.message;
+        }
+      }
+    }
+
+    async function sendMove(ch, angle)  { await fetch(`/api/move?ch=${ch}&angle=${angle}`); }
+    async function sendRelease(ch)      { await fetch(`/api/release?ch=${ch}`); refreshStatus(); }
+    async function sendReleaseAll()     { await fetch(`/api/release`); refreshStatus(); }
+    async function sendHomeAll()        { await fetch(`/api/home`); refreshStatus(); }
+    async function sendConnect(ch, v)   { await fetch(`/api/connect?ch=${ch}&v=${v ? 1 : 0}`); refreshStatus(); }
+
+    async function applyPoseAll(angle) {
+      const r = await fetch('/api/status'); const data = await r.json();
+      for (const c of data.channels) {
+        if (c.connected) await fetch(`/api/move?ch=${c.ch}&angle=${angle}`);
+      }
+      refreshStatus();
+    }
+
+    buildChannels();
+    refreshStatus();
+    setInterval(refreshStatus, 1500);
+  </script>
+</body>
+</html>

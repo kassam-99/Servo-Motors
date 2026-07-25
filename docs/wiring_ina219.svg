@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="760" viewBox="0 0 940 760">
+  <rect width="940" height="760" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="24" y="38" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="bold" fill="#111827">PCA9685 with INA219 current sensing</text>
+  <text x="24" y="60" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#57606a">Sketch: PCA9685_AutoDetect_INA219 (same INA219 wiring for ServoWeb&#8217;s optional sensor)</text>
+
+  <!-- ESP32 -->
+  <rect x="50" y="110" width="185" height="185" rx="10" fill="#f6f8fa" stroke="#24292f" stroke-width="2"/>
+  <text x="66" y="138" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="bold" fill="#111827">ESP32 dev board</text>
+  <circle cx="235" cy="150" r="4" fill="#24292f"/>
+  <text x="223" y="154" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#24292f" text-anchor="end">3V3</text>
+  <circle cx="235" cy="185" r="4" fill="#24292f"/>
+  <text x="223" y="189" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#24292f" text-anchor="end">GPIO21</text>
+  <circle cx="235" cy="220" r="4" fill="#24292f"/>
+  <text x="223" y="224" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#24292f" text-anchor="end">GPIO22</text>
+  <circle cx="235" cy="255" r="4" fill="#24292f"/>
+  <text x="223" y="259" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#24292f" text-anchor="end">GND</text>
+
+  <!-- PCA9685 -->
+  <rect x="560" y="100" width="220" height="230" rx="10" fill="#f6f8fa" stroke="#24292f" stroke-width="2"/>
+  <text x="606" y="128" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="bold" fill="#111827">PCA9685</text>
+  <text x="606" y="146" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#57606a">addr 0x40 &#183; jumpers open</text>
+  <text x="606" y="162" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#57606a">16 servo channels</text>
+  <circle cx="560" cy="150" r="4" fill="#24292f"/>
+  <text x="574" y="154" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#24292f">VCC</text>
+  <circle cx="560" cy="185" r="4" fill="#24292f"/>
+  <text x="574" y="189" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#24292f">SDA</text>
+  <circle cx="560" cy="220" r="4" fill="#24292f"/>
+  <text x="574" y="224" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#24292f">SCL</text>
+  <circle cx="560" cy="255" r="4" fill="#24292f"/>
+  <text x="574" y="259" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#24292f">GND</text>
+  <circle cx="560" cy="300" r="4" fill="#24292f"/>
+  <text x="574" y="304" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#24292f">GND (screw)</text>
+  <circle cx="640" cy="330" r="4" fill="#24292f"/>
+  <text x="656" y="320" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#24292f">V+ (screw)</text>
+  <circle cx="780" cy="150" r="4" fill="#24292f"/>
+  <text x="766" y="154" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#24292f" text-anchor="end">VCC</text>
+  <circle cx="780" cy="185" r="4" fill="#24292f"/>
+  <text x="766" y="189" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#24292f" text-anchor="end">SDA</text>
+  <circle cx="780" cy="220" r="4" fill="#24292f"/>
+  <text x="766" y="224" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#24292f" text-anchor="end">SCL</text>
+  <circle cx="780" cy="255" r="4" fill="#24292f"/>
+  <text x="766" y="259" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#24292f" text-anchor="end">GND</text>
+
+  <!-- INA219 -->
+  <rect x="560" y="430" width="220" height="180" rx="10" fill="#f6f8fa" stroke="#24292f" stroke-width="2"/>
+  <text x="620" y="456" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="bold" fill="#111827">INA219</text>
+  <text x="596" y="478" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#57606a">addr 0x41 &#183; A0 jumper soldered</text>
+  <circle cx="560" cy="500" r="4" fill="#24292f"/>
+  <text x="574" y="504" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#24292f">VIN&#8722;</text>
+  <circle cx="560" cy="532" r="4" fill="#24292f"/>
+  <text x="574" y="536" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#24292f">VIN+</text>
+  <circle cx="780" cy="460" r="4" fill="#24292f"/>
+  <text x="766" y="464" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#24292f" text-anchor="end">GND</text>
+  <circle cx="780" cy="490" r="4" fill="#24292f"/>
+  <text x="766" y="494" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#24292f" text-anchor="end">SCL</text>
+  <circle cx="780" cy="520" r="4" fill="#24292f"/>
+  <text x="766" y="524" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#24292f" text-anchor="end">SDA</text>
+  <circle cx="780" cy="550" r="4" fill="#24292f"/>
+  <text x="766" y="554" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#24292f" text-anchor="end">VCC</text>
+
+  <!-- 5-6 V supply -->
+  <rect x="50" y="430" width="160" height="130" rx="10" fill="#f6f8fa" stroke="#24292f" stroke-width="2"/>
+  <text x="66" y="458" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="bold" fill="#111827">5&#8211;6 V supply</text>
+  <text x="66" y="476" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#57606a">external &#183; 2 A+</text>
+  <circle cx="210" cy="500" r="4" fill="#24292f"/>
+  <text x="198" y="504" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#24292f" text-anchor="end">GND</text>
+  <circle cx="210" cy="532" r="4" fill="#24292f"/>
+  <text x="198" y="536" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#24292f" text-anchor="end">V+</text>
+
+  <!-- I2C + logic power: ESP32 -> PCA9685 (straight) -->
+  <path d="M235,150 H560" fill="none" stroke="#ea580c" stroke-width="3" stroke-linejoin="round"/>
+  <text x="395" y="144" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#ea580c" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="6">3V3</text>
+  <path d="M235,185 H560" fill="none" stroke="#2563eb" stroke-width="3" stroke-linejoin="round"/>
+  <text x="395" y="179" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#2563eb" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="6">SDA (GPIO21)</text>
+  <path d="M235,220 H560" fill="none" stroke="#ca8a04" stroke-width="3" stroke-linejoin="round"/>
+  <text x="395" y="214" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#ca8a04" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="6">SCL (GPIO22)</text>
+  <path d="M235,255 H560" fill="none" stroke="#111827" stroke-width="3" stroke-linejoin="round"/>
+  <text x="395" y="249" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#111827" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="6">GND</text>
+
+  <!-- Shared I2C bus: PCA9685 right header -> INA219 (nested U turns) -->
+  <path d="M780,255 H805 V460 H780" fill="none" stroke="#111827" stroke-width="3" stroke-linejoin="round"/>
+  <text x="805" y="435" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#111827" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="6">GND</text>
+  <path d="M780,220 H830 V490 H780" fill="none" stroke="#ca8a04" stroke-width="3" stroke-linejoin="round"/>
+  <text x="830" y="400" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#ca8a04" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="6">SCL</text>
+  <path d="M780,185 H855 V520 H780" fill="none" stroke="#2563eb" stroke-width="3" stroke-linejoin="round"/>
+  <text x="855" y="365" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#2563eb" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="6">SDA</text>
+  <path d="M780,150 H880 V550 H780" fill="none" stroke="#ea580c" stroke-width="3" stroke-linejoin="round"/>
+  <text x="880" y="330" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#ea580c" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="6">3V3</text>
+
+  <!-- High-side series path: supply + -> VIN+, VIN- -> PCA9685 V+ -->
+  <path d="M210,532 H560" fill="none" stroke="#dc2626" stroke-width="3" stroke-linejoin="round"/>
+  <text x="385" y="526" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#dc2626" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="6">5&#8211;6 V (all servo current)</text>
+  <path d="M560,500 H520 V380 H640 V330" fill="none" stroke="#dc2626" stroke-width="3" stroke-linejoin="round"/>
+  <text x="580" y="374" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#dc2626" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="6">sensed V+</text>
+
+  <!-- Supply GND -> PCA9685 GND screw -->
+  <path d="M210,500 H490 V300 H560" fill="none" stroke="#111827" stroke-width="3" stroke-linejoin="round"/>
+  <text x="350" y="494" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#111827" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="6">GND</text>
+
+  <!-- Callout -->
+  <rect x="50" y="600" width="440" height="110" rx="6" fill="#fff8c5" stroke="#d4a72c"/>
+  <text x="64" y="622" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a">High-side sensing: supply + &#8594; VIN+ &#183; VIN&#8722; &#8594; PCA9685 V+ screw.</text>
+  <text x="64" y="639" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a">ALL servo current flows through the INA219 shunt; the sketch</text>
+  <text x="64" y="656" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a">wiggles each channel and watches for a current jump (default</text>
+  <text x="64" y="673" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a">+40 mA over baseline) to auto-detect connected servos.</text>
+  <text x="64" y="690" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a">INA219 shares the I2C bus (GPIO 21/22). All grounds common.</text>
+
+  <!-- Legend -->
+  <rect x="24" y="732" width="14" height="14" fill="#ea580c"/>
+  <text x="46" y="744" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#24292f">3V3</text>
+  <rect x="100" y="732" width="14" height="14" fill="#2563eb"/>
+  <text x="122" y="744" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#24292f">SDA</text>
+  <rect x="180" y="732" width="14" height="14" fill="#ca8a04"/>
+  <text x="202" y="744" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#24292f">SCL</text>
+  <rect x="258" y="732" width="14" height="14" fill="#111827"/>
+  <text x="280" y="744" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#24292f">GND</text>
+  <rect x="340" y="732" width="14" height="14" fill="#dc2626"/>
+  <text x="362" y="744" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#24292f">5&#8211;6 V servo power (through INA219 shunt)</text>
+</svg>

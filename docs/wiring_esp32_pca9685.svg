@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="690" viewBox="0 0 920 690">
+  <rect width="920" height="690" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="24" y="38" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="bold" fill="#111827">PCA9685 to ESP32 &#8212; standard wiring</text>
+  <text x="24" y="60" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#57606a">All single-board PCA9685 sketches: Servo_PCA9685_Manual_testing_dynamic_pins_sg90 / _mg996r, PCA9685_All_Channels_Healthcheck,</text>
+  <text x="24" y="78" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#57606a">PCA9685_Detect_Connected, _Calibration_Wizard, _PerChannel_Config, _Smooth_Motion, pose controllers/recorder, ServoWeb</text>
+
+  <!-- ESP32 -->
+  <rect x="50" y="110" width="185" height="185" rx="10" fill="#f6f8fa" stroke="#24292f" stroke-width="2"/>
+  <text x="66" y="138" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="bold" fill="#111827">ESP32 dev board</text>
+  <circle cx="235" cy="150" r="4" fill="#24292f"/>
+  <text x="223" y="154" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#24292f" text-anchor="end">3V3</text>
+  <circle cx="235" cy="185" r="4" fill="#24292f"/>
+  <text x="223" y="189" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#24292f" text-anchor="end">GPIO21</text>
+  <circle cx="235" cy="220" r="4" fill="#24292f"/>
+  <text x="223" y="224" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#24292f" text-anchor="end">GPIO22</text>
+  <circle cx="235" cy="255" r="4" fill="#24292f"/>
+  <text x="223" y="259" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#24292f" text-anchor="end">GND</text>
+
+  <!-- PCA9685 -->
+  <rect x="460" y="100" width="240" height="280" rx="10" fill="#f6f8fa" stroke="#24292f" stroke-width="2"/>
+  <text x="550" y="128" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="bold" fill="#111827">PCA9685</text>
+  <text x="550" y="146" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#57606a">addr 0x40 &#183; all jumpers open</text>
+  <text x="550" y="162" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#57606a">16-channel PWM</text>
+  <circle cx="460" cy="150" r="4" fill="#24292f"/>
+  <text x="474" y="154" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#24292f">VCC</text>
+  <circle cx="460" cy="185" r="4" fill="#24292f"/>
+  <text x="474" y="189" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#24292f">SDA</text>
+  <circle cx="460" cy="220" r="4" fill="#24292f"/>
+  <text x="474" y="224" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#24292f">SCL</text>
+  <circle cx="460" cy="255" r="4" fill="#24292f"/>
+  <text x="474" y="259" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#24292f">GND</text>
+  <circle cx="700" cy="160" r="4" fill="#24292f"/>
+  <text x="686" y="164" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#24292f" text-anchor="end">CH0</text>
+  <circle cx="700" cy="250" r="4" fill="#24292f"/>
+  <text x="686" y="254" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#24292f" text-anchor="end">CH1</text>
+  <circle cx="530" cy="380" r="4" fill="#24292f"/>
+  <text x="530" y="368" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#24292f" text-anchor="middle">V+</text>
+  <circle cx="595" cy="380" r="4" fill="#24292f"/>
+  <text x="595" y="368" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#24292f" text-anchor="middle">GND</text>
+  <text x="622" y="368" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#57606a">screw terminal</text>
+
+  <!-- Servo 0 -->
+  <rect x="770" y="122" width="130" height="76" rx="10" fill="#f6f8fa" stroke="#24292f" stroke-width="2"/>
+  <text x="784" y="146" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="bold" fill="#111827">Servo 0</text>
+  <circle cx="770" cy="160" r="4" fill="#24292f"/>
+  <text x="784" y="164" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#24292f">G&#183;V+&#183;S</text>
+
+  <!-- Servo 1 -->
+  <rect x="770" y="212" width="130" height="76" rx="10" fill="#f6f8fa" stroke="#24292f" stroke-width="2"/>
+  <text x="784" y="236" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="bold" fill="#111827">Servo 1</text>
+  <circle cx="770" cy="250" r="4" fill="#24292f"/>
+  <text x="784" y="254" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#24292f">G&#183;V+&#183;S</text>
+
+  <text x="770" y="320" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a">&#8942;  CH2&#8211;CH15 &#8212; up to</text>
+  <text x="770" y="337" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a">16 servos total</text>
+
+  <!-- I2C + logic power wires (straight) -->
+  <path d="M235,150 H460" fill="none" stroke="#ea580c" stroke-width="3" stroke-linejoin="round"/>
+  <text x="345" y="144" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#ea580c" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="6">3V3</text>
+  <path d="M235,185 H460" fill="none" stroke="#2563eb" stroke-width="3" stroke-linejoin="round"/>
+  <text x="345" y="179" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#2563eb" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="6">SDA (GPIO21)</text>
+  <path d="M235,220 H460" fill="none" stroke="#ca8a04" stroke-width="3" stroke-linejoin="round"/>
+  <text x="345" y="214" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#ca8a04" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="6">SCL (GPIO22)</text>
+  <path d="M235,255 H460" fill="none" stroke="#111827" stroke-width="3" stroke-linejoin="round"/>
+  <text x="345" y="249" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#111827" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="6">GND</text>
+
+  <!-- Servo channel wires -->
+  <path d="M700,160 H770" fill="none" stroke="#16a34a" stroke-width="3" stroke-linejoin="round"/>
+  <text x="735" y="154" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#16a34a" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="6">CH0</text>
+  <path d="M700,250 H770" fill="none" stroke="#16a34a" stroke-width="3" stroke-linejoin="round"/>
+  <text x="735" y="244" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#16a34a" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="6">CH1</text>
+
+  <!-- 5-6 V supply -->
+  <rect x="440" y="470" width="220" height="110" rx="10" fill="#f6f8fa" stroke="#24292f" stroke-width="2"/>
+  <circle cx="470" cy="470" r="4" fill="#24292f"/>
+  <text x="470" y="490" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#24292f" text-anchor="middle">V+</text>
+  <circle cx="630" cy="470" r="4" fill="#24292f"/>
+  <text x="630" y="490" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#24292f" text-anchor="middle">GND</text>
+  <text x="456" y="526" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="bold" fill="#111827">5&#8211;6 V servo supply</text>
+  <text x="456" y="544" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#57606a">external &#183; 2 A+ recommended</text>
+
+  <!-- Servo power wires -->
+  <path d="M530,380 V425 H470 V470" fill="none" stroke="#dc2626" stroke-width="3" stroke-linejoin="round"/>
+  <text x="500" y="419" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#dc2626" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="6">5&#8211;6 V</text>
+  <path d="M595,380 V440 H630 V470" fill="none" stroke="#111827" stroke-width="3" stroke-linejoin="round"/>
+  <text x="612" y="434" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#111827" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="6">GND</text>
+
+  <!-- Callout: Uno variant -->
+  <rect x="50" y="340" width="340" height="72" rx="6" fill="#fff8c5" stroke="#d4a72c"/>
+  <text x="64" y="362" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a">Arduino Uno variant (Arduino uno 3/Servo_PCA9685_</text>
+  <text x="64" y="379" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a">Manual_testing_dynamic_pins): same wiring with</text>
+  <text x="64" y="396" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a">SDA &#8594; A4, SCL &#8594; A5, VCC &#8594; 5 V.</text>
+
+  <!-- Callout: power warning -->
+  <rect x="50" y="430" width="340" height="96" rx="6" fill="#fff8c5" stroke="#d4a72c"/>
+  <text x="64" y="452" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a">&#9888; NEVER power servos from the ESP32 5 V or 3V3</text>
+  <text x="64" y="469" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a">pin. Servo power enters ONLY at the V+ screw</text>
+  <text x="64" y="486" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a">terminal from the external supply. All grounds</text>
+  <text x="64" y="503" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a">(ESP32, PCA9685, supply) must be common.</text>
+
+  <!-- Legend -->
+  <rect x="24" y="638" width="14" height="14" fill="#ea580c"/>
+  <text x="46" y="650" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#24292f">3V3</text>
+  <rect x="100" y="638" width="14" height="14" fill="#2563eb"/>
+  <text x="122" y="650" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#24292f">SDA</text>
+  <rect x="180" y="638" width="14" height="14" fill="#ca8a04"/>
+  <text x="202" y="650" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#24292f">SCL</text>
+  <rect x="258" y="638" width="14" height="14" fill="#111827"/>
+  <text x="280" y="650" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#24292f">GND</text>
+  <rect x="340" y="638" width="14" height="14" fill="#dc2626"/>
+  <text x="362" y="650" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#24292f">5&#8211;6 V servo power</text>
+  <rect x="500" y="638" width="14" height="14" fill="#16a34a"/>
+  <text x="522" y="650" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#24292f">Servo channel (3-pin header)</text>
+</svg>

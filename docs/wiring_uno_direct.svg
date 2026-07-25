@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="580" viewBox="0 0 860 580">
+  <rect width="860" height="580" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="24" y="38" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="bold" fill="#111827">Single servo on Arduino Uno</text>
+  <text x="24" y="60" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#57606a">Sketches: Simple_Code &#183; Servo_Manual_testing &#183; Servo_Manual_testing_dynamic_pins</text>
+
+  <!-- Arduino Uno -->
+  <rect x="60" y="100" width="200" height="180" rx="10" fill="#f6f8fa" stroke="#24292f" stroke-width="2"/>
+  <text x="76" y="128" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="bold" fill="#111827">Arduino Uno</text>
+  <text x="76" y="146" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#57606a">5 V AVR board</text>
+  <circle cx="260" cy="175" r="4" fill="#24292f"/>
+  <text x="248" y="179" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#24292f" text-anchor="end">D7</text>
+  <circle cx="260" cy="215" r="4" fill="#24292f"/>
+  <text x="248" y="219" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#24292f" text-anchor="end">GND</text>
+
+  <!-- SG90 servo -->
+  <rect x="580" y="100" width="210" height="175" rx="10" fill="#f6f8fa" stroke="#24292f" stroke-width="2"/>
+  <text x="596" y="128" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="bold" fill="#111827">SG90 servo</text>
+  <text x="596" y="146" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#57606a">3-wire micro servo</text>
+  <circle cx="580" cy="175" r="4" fill="#24292f"/>
+  <text x="594" y="179" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#24292f">SIG (orange)</text>
+  <circle cx="580" cy="210" r="4" fill="#24292f"/>
+  <text x="594" y="214" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#24292f">GND (brown)</text>
+  <circle cx="580" cy="245" r="4" fill="#24292f"/>
+  <text x="594" y="249" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#24292f">V+ (red)</text>
+
+  <!-- 5 V supply -->
+  <rect x="580" y="370" width="210" height="110" rx="10" fill="#f6f8fa" stroke="#24292f" stroke-width="2"/>
+  <text x="596" y="398" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="bold" fill="#111827">5 V servo supply</text>
+  <text x="596" y="416" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#57606a">external, 2 A+ recommended</text>
+  <circle cx="580" cy="438" r="4" fill="#24292f"/>
+  <text x="594" y="442" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#24292f">+5V</text>
+  <circle cx="580" cy="466" r="4" fill="#24292f"/>
+  <text x="594" y="470" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#24292f">GND</text>
+
+  <!-- Wires -->
+  <!-- Signal: Uno D7 -> servo SIG -->
+  <path d="M260,175 H580" fill="none" stroke="#16a34a" stroke-width="3" stroke-linejoin="round"/>
+  <text x="415" y="169" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#16a34a" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="6">D7 signal</text>
+
+  <!-- GND: servo GND -> supply GND, branch to Uno GND -->
+  <path d="M580,210 H470 V466 H580" fill="none" stroke="#111827" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M470,215 H260" fill="none" stroke="#111827" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="470" cy="215" r="3.5" fill="#111827"/>
+  <text x="527" y="204" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#111827" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="6">GND</text>
+  <text x="360" y="209" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#111827" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="6">GND</text>
+  <text x="527" y="460" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#111827" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="6">GND</text>
+
+  <!-- 5V: supply + -> servo V+ -->
+  <path d="M580,245 H525 V438 H580" fill="none" stroke="#dc2626" stroke-width="3" stroke-linejoin="round"/>
+  <text x="525" y="340" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#dc2626" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="6">5V</text>
+
+  <!-- Callout: dynamic pins -->
+  <rect x="60" y="325" width="390" height="72" rx="6" fill="#fff8c5" stroke="#d4a72c"/>
+  <text x="74" y="347" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a">Dynamic pins: Servo_Manual_testing_dynamic_pins picks the</text>
+  <text x="74" y="364" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a">signal pin at runtime (&#8220;pin 13&#8221;) &#8212; any pin 2&#8211;13 or A0&#8211;A5</text>
+  <text x="74" y="381" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a">(14&#8211;19). Pins 0/1 are reserved for Serial.</text>
+
+  <!-- Callout: common ground / power -->
+  <rect x="60" y="415" width="390" height="72" rx="6" fill="#fff8c5" stroke="#d4a72c"/>
+  <text x="74" y="437" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a">Common GND required: the supply GND must connect to BOTH</text>
+  <text x="74" y="454" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a">the servo GND and an Uno GND pin. Never power the servo</text>
+  <text x="74" y="471" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a">from the Uno 5 V pin &#8212; it browns out under load.</text>
+
+  <!-- Legend -->
+  <rect x="24" y="528" width="14" height="14" fill="#dc2626"/>
+  <text x="46" y="540" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#24292f">5V (servo power)</text>
+  <rect x="200" y="528" width="14" height="14" fill="#111827"/>
+  <text x="222" y="540" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#24292f">GND</text>
+  <rect x="300" y="528" width="14" height="14" fill="#16a34a"/>
+  <text x="322" y="540" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#24292f">Servo signal (PWM)</text>
+</svg>
