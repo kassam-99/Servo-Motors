@@ -143,7 +143,7 @@ Open the Serial Monitor at **115200 baud** with line ending set to **Newline**.
 
 - SSID: `ServoWeb`
 - Password: `servo1234` — **change this default before using the project anywhere
-  that matters** (edit `AP_PASS` in `ServoWeb_ESP32.ino`; WPA2 requires ≥ 8 chars)
+  that matters** (edit `AP_PASS` in `ServoWeb.ino`; WPA2 requires ≥ 8 chars)
 - Dashboard: `http://192.168.4.1`
 
 To join your home WiFi instead, set `USE_AP_MODE = false` and fill in
@@ -181,7 +181,7 @@ python3 servo_cli.py --host 192.168.1.42 status   # if on your home WiFi
 
 **Editing the dashboard** — `index.html` and `style.css` are the editable source
 of the UI. The firmware serves copies embedded as PROGMEM strings in
-`ServoWeb_ESP32.ino`; after editing the HTML/CSS run
+`ServoWeb.ino`; after editing the HTML/CSS run
 
 ```
 python3 servo_cli.py update-assets

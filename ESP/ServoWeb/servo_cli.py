@@ -19,7 +19,7 @@ Examples
     python servo_cli.py --host 192.168.1.42 status
 
     # After editing index.html or style.css, regenerate the embedded
-    # PROGMEM blocks in ServoWeb_ESP32.ino:
+    # PROGMEM blocks in ServoWeb.ino:
     python servo_cli.py update-assets
 
 Requirements: Python 3.7+, no external dependencies (uses urllib).
@@ -188,9 +188,9 @@ CSS_BLOCK_RE = re.compile(
 
 
 def cmd_update_assets(args) -> None:
-    """Read index.html / style.css and inject them into ServoWeb_ESP32.ino."""
+    """Read index.html / style.css and inject them into ServoWeb.ino."""
     here = os.path.dirname(os.path.abspath(__file__))
-    ino_path = os.path.join(here, "ServoWeb_ESP32.ino")
+    ino_path = os.path.join(here, "ServoWeb.ino")
     html_path = os.path.join(here, "index.html")
     css_path = os.path.join(here, "style.css")
 
