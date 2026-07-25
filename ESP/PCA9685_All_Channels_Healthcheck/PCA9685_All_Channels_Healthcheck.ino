@@ -179,6 +179,7 @@ void setup() {
 }
 
 void loop() {
+  serialEvent();  // ESP32 core does not auto-call serialEvent(); poll it here
   if (stringComplete) {
     if (!i2cOk) {
       // Don't silently swallow commands when the driver board is absent.

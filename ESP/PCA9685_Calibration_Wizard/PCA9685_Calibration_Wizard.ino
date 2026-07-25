@@ -183,6 +183,7 @@ void setup() {
 }
 
 void loop() {
+  serialEvent();  // ESP32 core does not auto-call serialEvent(); poll it here
   if (stringComplete) {
     handleCommand(inputString);
     inputString = "";

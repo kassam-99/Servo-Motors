@@ -539,6 +539,7 @@ void setup() {
 }
 
 void loop() {
+  serialEvent();  // ESP32 core does not auto-call serialEvent(); poll it here
   // Sample all joints at ~30Hz (sufficient for human-speed manipulation).
   unsigned long now = millis();
   if (now - lastSample >= 33) {

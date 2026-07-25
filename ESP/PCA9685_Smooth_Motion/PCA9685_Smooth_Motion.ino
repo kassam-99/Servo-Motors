@@ -191,6 +191,7 @@ void setup() {
 }
 
 void loop() {
+  serialEvent();  // ESP32 core does not auto-call serialEvent(); poll it here
   updateMotion();
   if (stringComplete) {
     handleCommand(inputString);
