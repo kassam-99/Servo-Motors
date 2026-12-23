@@ -215,3 +215,8 @@ Wiring diagrams for this project are in docs/. Real build photos go in docs/phot
 - **ESP32 direct-GPIO servo doesn't move** — use only the safe GPIOs listed in
   the wiring table; input-only pins (34–39) and flash pins (6–11) cannot drive
   servos, and strapping pins (0, 2, 5, 12, 15) can prevent booting.
+
+---
+
+Built by **Kassam Dakhlalah** - Robotics & AI Developer, Dubai UAE. 
+Portfolio: **[kassam-dakhlalah.com](https://kassam-dakhlalah.com)** | [CV](https://kassam-dakhlalah.com/assets/Kassam-Dakhlalah-CV.pdf)
