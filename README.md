@@ -44,6 +44,28 @@ own folder so it opens and compiles directly in the Arduino IDE.
 
 \* `ESP/PCA9685_Dual_Board_Chain` drives 32 servos across two boards (0x40 + 0x41).
 
+### Parts
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="33%"><img src="docs/components/esp32.jpg" width="250" alt="ESP32 dev board"><br><b>ESP32 dev board</b><br>All <code>ESP/</code> sketches</td>
+    <td align="center" valign="top" width="33%"><img src="docs/components/arduino_uno.jpg" width="250" alt="Arduino Uno R3"><br><b>Arduino Uno</b><br>All <code>Arduino uno 3/</code> sketches</td>
+    <td align="center" valign="top" width="33%"><img src="docs/components/pca9685.jpg" width="250" alt="Adafruit 16-channel PCA9685 servo driver"><br><b>PCA9685 board</b><br>16 servo channels over I2C</td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="33%"><img src="docs/components/sg90.jpg" width="250" alt="Tower Pro SG90 micro servo"><br><b>SG90 servo</b><br>Micro servo</td>
+    <td align="center" valign="top" width="33%"><img src="docs/components/servo_standard.jpg" width="250" alt="Standard-size servo (SERV-05-ST)"><br><b>Standard-size servo</b><br>Same size class as the MG996R</td>
+    <td align="center" valign="top" width="33%"><img src="docs/components/battery_holder.jpg" width="250" alt="AA battery holder"><br><b>Battery holder</b><br>Separate servo supply for small servos. For the MG996R use 5–6 V with 2 A or more</td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="33%"><img src="docs/components/ina219.jpg" width="250" alt="Adafruit INA219 current sensor"><br><b>INA219</b><br>Measures the servo current (<code>PCA9685_AutoDetect_INA219</code>, <code>ServoWeb</code>)</td>
+    <td align="center" valign="top" width="33%"><img src="docs/components/ads1115.jpg" width="250" alt="ADS1115 breakout board"><br><b>ADS1115</b><br>Reads the joint potentiometers (<code>PCA9685_TeachByHand_ADS1115</code>)</td>
+    <td align="center" valign="top" width="33%"><img src="docs/components/potentiometer.jpg" width="250" alt="10k potentiometer"><br><b>10 kΩ potentiometer</b><br>One per joint for teaching by hand</td>
+  </tr>
+</table>
+
+The photos show the type of part, not this exact build. Credits: [docs/CREDITS.md](docs/CREDITS.md).
+
 ## Wiring
 
 Pin assignments below are taken directly from the sketch constants.
@@ -57,7 +79,13 @@ Pin assignments below are taken directly from the sketch constants.
 | PCA9685 SDA | A4 | `Servo_PCA9685_Manual_testing_dynamic_pins` |
 | PCA9685 SCL | A5 | `Servo_PCA9685_Manual_testing_dynamic_pins` |
 
-![Single servo on Arduino Uno](docs/wiring_uno_direct.svg)
+**Wiring picture**
+
+![Single servo on Arduino Uno](docs/wiring_uno_direct.png)
+
+**Schematic**
+
+![Single servo on Arduino Uno, schematic](docs/schematic_uno_direct.svg)
 
 ### ESP32
 
@@ -68,9 +96,25 @@ Pin assignments below are taken directly from the sketch constants.
 | Direct servo signals (sweep test) | 13, 18, 14, 27, 26, 25 | `Servo_pins_test_sg90` |
 | Direct servo signal (selectable) | 4, 13, 14, 16–19, 21–23, 25–27, 32, 33 | `Servo_pins_Manual_controller_sg90` |
 
-![Direct-GPIO servos on ESP32](docs/wiring_esp32_direct.svg)
+#### Servos directly on GPIOs
 
-![PCA9685 to ESP32 standard wiring](docs/wiring_esp32_pca9685.svg)
+**Wiring picture**
+
+![Direct-GPIO servos on ESP32](docs/wiring_esp32_direct.png)
+
+**Schematic**
+
+![Direct-GPIO servos on ESP32, schematic](docs/schematic_esp32_direct.svg)
+
+#### Servos on a PCA9685 board
+
+**Wiring picture**
+
+![PCA9685 to ESP32 standard wiring](docs/wiring_esp32_pca9685.png)
+
+**Schematic**
+
+![PCA9685 to ESP32 standard wiring, schematic](docs/schematic_esp32_pca9685.svg)
 
 ### I2C addresses
 
@@ -84,9 +128,35 @@ Pin assignments below are taken directly from the sketch constants.
 Servo power goes to the PCA9685 **V+ screw terminal** from the external supply.
 All grounds (board, PCA9685 logic, sensors, servo supply) must be common.
 
-![Dual PCA9685 chain](docs/wiring_dual_chain.svg)
+#### Two PCA9685 boards
 
-![PCA9685 with INA219 current sensing](docs/wiring_ina219.svg)
+**Wiring picture**
+
+![Dual PCA9685 chain](docs/wiring_dual_chain.png)
+
+**Schematic**
+
+![Dual PCA9685 chain, schematic](docs/schematic_dual_chain.svg)
+
+#### INA219 current sensing
+
+**Wiring picture**
+
+![PCA9685 with INA219 current sensing](docs/wiring_ina219.png)
+
+**Schematic**
+
+![PCA9685 with INA219 current sensing, schematic](docs/schematic_ina219.svg)
+
+#### Teaching by hand with ADS1115 boards
+
+**Wiring picture**
+
+![Joint potentiometers on two ADS1115 boards](docs/wiring_teach_ads1115.png)
+
+**Schematic**
+
+![Joint potentiometers on two ADS1115 boards, schematic](docs/schematic_teach_ads1115.svg)
 
 ### Servo pulse range
 
@@ -191,7 +261,7 @@ to re-inject them into the sketch, then re-upload to the ESP32.
 
 ## Photos
 
-Wiring diagrams for this project are in docs/. Real build photos go in docs/photos/.
+Wiring pictures, schematics and part photos are in `docs/`. Photos of the real build go in `docs/photos/`.
 
 <!-- Drop photos of your build into docs/photos/ and uncomment:
 ![Assembled build](docs/photos/build.jpg)
